@@ -1,7 +1,6 @@
 #include "common.h"
 
 #include <stdlib.h>
-#include <stdio.h>
 
 bool read_entire_file(const char* filename, char **content, size_t* len) {
     FILE* stream = fopen(filename, "r");
@@ -53,6 +52,17 @@ bool read_entire_file(const char* filename, char **content, size_t* len) {
         perror("fclose");
         return false;
     }
+
+    return true;
+}
+
+bool read_line(FILE* stream, char** line, size_t* len) {
+    ssize_t nread = getline(line, len, stream);
+    if (nread == -1) {
+        return false;
+    }
+
+    *len = nread - 1;
 
     return true;
 }
