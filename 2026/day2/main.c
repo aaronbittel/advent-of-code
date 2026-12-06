@@ -1,8 +1,5 @@
 #include <assert.h>
-#include <stdio.h>
-#include <stdbool.h>
 #include <stdlib.h>
-#include <string.h>
 
 #include "../common/common.h"
 
@@ -119,8 +116,8 @@ int main(int argc, char** argv) {
 
     filesize -= 1; // remove newline
 
-    printf("Part1: %d\n", part1(content, filesize));
-    printf("Part2: %d\n", part2(content, filesize));
+    TIME("Part1", part1(content, filesize));
+    TIME("Part2", part2(content, filesize));
 
     free(content);
 

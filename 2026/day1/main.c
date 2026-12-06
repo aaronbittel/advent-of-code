@@ -1,8 +1,8 @@
 #include <assert.h>
-#include <stddef.h>
-#include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
+#include <unistd.h>
+
+#include "../common/common.h"
 
 #define ARRAY_SIZE 1024
 
@@ -10,6 +10,56 @@ typedef struct {
     int key;
     int value;
 } KV;
+
+int part1(KV *arr, int len) {
+    KV top3[3] = {0};
+
+    for (int i = 0; i < len; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (arr[i].value > top3[j].value) {
+                for (int k = j; k < 2; ++k) {
+                    top3[k+1] = top3[k];
+                }
+                top3[j] = arr[i];
+                break;
+            }
+        }
+    }
+
+    int res = 1;
+    for (int i = 0; i < 3; i++) {
+        res *= top3[i].key;
+    }
+
+    return res;
+}
+
+int part2(KV *arr, int len) {
+    KV low3[3] = {0};
+
+    for (int i = 0; i < len; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (low3[j].key == 0) {
+                low3[j] = arr[i];
+                break;
+            }
+            if (arr[i].value < low3[j].value) {
+                for (int k = j; k < 2; ++k) {
+                    low3[k+1] = low3[k];
+                }
+                low3[j] = arr[i];
+                break;
+            }
+        }
+    }
+
+    int res = 1;
+    for (int i = 0; i < 3; i++) {
+        res *= low3[i].key;
+    }
+
+    return res;
+}
 
 int main(int argc, char** argv) {
     if (argc < 2) {
@@ -62,49 +112,8 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    KV top3[3] = {0};
-
-    for (int i = 0; i < arr_len; i++) {
-        for (int j = 0; j < 3; j++) {
-            if (arr[i].value > top3[j].value) {
-                for (int k = j; k < 2; ++k) {
-                    top3[k+1] = top3[k];
-                }
-                top3[j] = arr[i];
-                break;
-            }
-        }
-    }
-
-    int part1 = 1;
-    for (int i = 0; i < 3; i++) {
-        part1 *= top3[i].key;
-    }
-    printf("Part1: %d\n", part1);
-
-    KV low3[3] = {0};
-
-    for (int i = 0; i < arr_len; i++) {
-        for (int j = 0; j < 3; j++) {
-            if (low3[j].key == 0) {
-                low3[j] = arr[i];
-                break;
-            }
-            if (arr[i].value < low3[j].value) {
-                for (int k = j; k < 2; ++k) {
-                    low3[k+1] = low3[k];
-                }
-                low3[j] = arr[i];
-                break;
-            }
-        }
-    }
-
-    int part2 = 1;
-    for (int i = 0; i < 3; i++) {
-        part2 *= low3[i].key;
-    }
-    printf("Part2: %d\n", part2);
+    TIME("Part1", part1(arr, arr_len));
+    TIME("Part2", part2(arr, arr_len));
 
     free(line);
     fclose(stream);

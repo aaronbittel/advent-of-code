@@ -115,8 +115,8 @@ int main(int argc, char** argv) {
         }
     }
 
-    printf("Part1: %d\n", part1(trees, tree_count));
-    printf("Part2: %d\n", part2(trees, tree_count));
+    TIME("Part1", part1(trees, tree_count));
+    TIME("Part2", part2(trees, tree_count));
 
     fclose(stream);
     free(line);

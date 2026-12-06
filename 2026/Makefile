@@ -17,10 +17,16 @@ COMMON_C = $(COMMON)/common.c
 
 all: $(BINS)
 
-$(BIN):
-	@mkdir -p %@
+all-hot:
+	find $(DAYS) $(COMMON) -type f | entr -c make --no-print-directory all
 
-$(BIN)/%: %/main.c $(COMMON_C) bin
+run-all: $(BINS)
+	@./run-all.sh
+
+$(BIN):
+	@mkdir -p $@
+
+$(BIN)/%: %/main.c $(COMMON_C) | $(BIN)
 	$(CC) $(CFLAGS) $(COMMON_C) $< -o $@
 
 $(DAYS): %: $(BIN)/%
@@ -38,4 +44,4 @@ $(HOTSAMPLES): %$(SAMPLESUFFIX)$(HOTSUFFIX): $(BIN)/%
 clean:
 	@$(RM) $(BIN)/*
 
-.PHONY: all clean $(DAYS) $(SAMPLES) $(HOTDAYS) $(HOTSAMPLES)
+.PHONY: all all-hot run-all clean $(DAYS) $(SAMPLES) $(HOTDAYS) $(HOTSAMPLES)
