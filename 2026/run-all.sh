@@ -16,5 +16,5 @@ end=$(date +%s%N)
 
 elapsed=$(( (end - start) / 1000000 ))
 
-echo "=============================="
+echo "============ TOTAL ============"
 echo "Total execution time: ${elapsed} ms"

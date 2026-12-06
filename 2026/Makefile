@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -fanalyzer -ggdb
+CFLAGS = -Wall -Wextra -pedantic -ggdb
 
 BIN = bin
 
