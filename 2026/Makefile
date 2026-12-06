@@ -12,13 +12,16 @@ SAMPLES = $(addsuffix $(SAMPLESUFFIX),$(DAYS))
 HOTDAYS = $(addsuffix $(HOTSUFFIX),$(DAYS))
 HOTSAMPLES = $(addsuffix $(HOTSUFFIX),$(SAMPLES))
 
+COMMON = common
+COMMON_C = $(COMMON)/common.c
+
 all: $(BINS)
 
 $(BIN):
 	@mkdir -p %@
 
-$(BIN)/%: %/main.c bin
-	$(CC) $(CFLAGS) $< -o $@
+$(BIN)/%: %/main.c $(COMMON_C) bin
+	$(CC) $(CFLAGS) $(COMMON_C) $< -o $@
 
 $(DAYS): %: $(BIN)/%
 	./$(BIN)/$@ $*/input.txt
@@ -27,10 +30,10 @@ $(SAMPLES): %$(SAMPLESUFFIX): $(BIN)/%
 	./$(BIN)/$* $*/sample.txt
 
 $(HOTDAYS): %$(HOTSUFFIX): $(BIN)/%
-	find "$*" -type f | entr -c make --no-print-directory $*
+	find "$*" $(COMMON) -type f | entr -c make --no-print-directory $*
 
 $(HOTSAMPLES): %$(SAMPLESUFFIX)$(HOTSUFFIX): $(BIN)/%
-	find "$*" -type f | entr -c make --no-print-directory $*$(SAMPLESUFFIX)
+	find "$*" $(COMMON) -type f | entr -c make --no-print-directory $*$(SAMPLESUFFIX)
 
 clean:
 	@$(RM) $(BIN)/*
