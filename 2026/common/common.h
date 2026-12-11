@@ -18,7 +18,7 @@
         printf("%s: %d, took %.3fms\n", label, res, elapsed * 1000.0); \
     } while (0)
 
-#define DBG(fmt, expr) printf(#expr"="fmt"\n", (expr))
+#define DBG(fmt, expr) printf(#expr" = "fmt"\n", (expr))
 
 bool read_entire_file(const char* filename, char **content, size_t* len);
 bool read_line(FILE* stream, char** line, size_t* len);
