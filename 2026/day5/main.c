@@ -6,7 +6,7 @@
 #include "../common/common.h"
 
 #define BUTTON_CAPACITY 20
-#define RESULTS_CAPACITY (1024 * 8)
+#define SEEN_CAPACITY 10000
 
 typedef enum {
     BUTTON_TYPE_APPEND,
@@ -117,7 +117,7 @@ bool results_add(int *results, int *results_len, int new_value) {
     for (int i = 0; i < *results_len; i++) {
         if (results[i] == new_value) return false;
     }
-    assert(*results_len < RESULTS_CAPACITY);
+    assert(*results_len < SEEN_CAPACITY);
     results[*results_len] = new_value;
     (*results_len)++;
     return true;
@@ -148,25 +148,25 @@ int part1(Button* buttons, int buttons_len) {
     return res;
 }
 
-void part2_impl(Button *buttons, int buttons_len, int *results, int *results_len, int value) {
+void part2_impl(Button *buttons, int buttons_len, bool *seen, int value) {
     for (int i = 0; i < buttons_len; i++) {
         int new_value = button_process(value, buttons[i]);
-        if (new_value > 9999) continue;
-        if (results_add(results, results_len, new_value)) {
-            part2_impl(buttons, buttons_len, results, results_len, new_value);
-        }
+        if (new_value >= SEEN_CAPACITY) continue;
+        if (seen[new_value]) continue;
+        seen[new_value] = true;
+        part2_impl(buttons, buttons_len, seen, new_value);
     }
 }
 
 int part2(Button *buttons, int buttons_len) {
-    int results[RESULTS_CAPACITY] = {0};
-    int results_len = 0;
+    bool seen[SEEN_CAPACITY] = {0};
+    seen[0] = true;
 
-    part2_impl(buttons, buttons_len, results, &results_len, 0);
+    part2_impl(buttons, buttons_len, seen, 0);
 
     int res = 0;
-    for (int i = 0; i < results_len; i++) {
-        res += results[i];
+    for (int i = 0; i < SEEN_CAPACITY; i++) {
+        if (seen[i]) res += i;
     }
 
     return res;
