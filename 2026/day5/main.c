@@ -6,6 +6,7 @@
 #include "../common/common.h"
 
 #define BUTTON_CAPACITY 20
+#define RESULTS_CAPACITY (1024 * 8)
 
 typedef enum {
     BUTTON_TYPE_APPEND,
@@ -116,6 +117,7 @@ bool results_add(int *results, int *results_len, int new_value) {
     for (int i = 0; i < *results_len; i++) {
         if (results[i] == new_value) return false;
     }
+    assert(*results_len < RESULTS_CAPACITY);
     results[*results_len] = new_value;
     (*results_len)++;
     return true;
@@ -139,6 +141,30 @@ int part1(Button* buttons, int buttons_len) {
 
     int res = 0;
 
+    for (int i = 0; i < results_len; i++) {
+        res += results[i];
+    }
+
+    return res;
+}
+
+void part2_impl(Button *buttons, int buttons_len, int *results, int *results_len, int value) {
+    for (int i = 0; i < buttons_len; i++) {
+        int new_value = button_process(value, buttons[i]);
+        if (new_value > 9999) continue;
+        if (results_add(results, results_len, new_value)) {
+            part2_impl(buttons, buttons_len, results, results_len, new_value);
+        }
+    }
+}
+
+int part2(Button *buttons, int buttons_len) {
+    int results[RESULTS_CAPACITY] = {0};
+    int results_len = 0;
+
+    part2_impl(buttons, buttons_len, results, &results_len, 0);
+
+    int res = 0;
     for (int i = 0; i < results_len; i++) {
         res += results[i];
     }
@@ -172,6 +198,7 @@ int main(int argc, char** argv) {
     }
 
     TIME("Part1", part1(buttons, buttons_len));
+    TIME("Part2", part2(buttons, buttons_len));
 
     return 0;
 }
