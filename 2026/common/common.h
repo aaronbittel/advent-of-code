@@ -20,6 +20,14 @@
 
 #define DBG(fmt, expr) printf(#expr" = "fmt"\n", (expr))
 
+static inline int imax(int a, int b) {
+    return a > b ? a : b;
+}
+
+static inline int imin(int a, int b) {
+    return a < b ? a : b;
+}
+
 bool read_entire_file(const char* filename, char **content, size_t* len);
 bool read_line(FILE* stream, char** line, size_t* len);
 
