@@ -6,33 +6,31 @@
 #include <stdio.h>
 #include <time.h>
 
-#define TIME_START()                       \
-    struct timespec start, end;            \
-    clock_gettime(CLOCK_MONOTONIC, &start) \
-
-#define TIME_END(label)                     \
-    clock_gettime(CLOCK_MONOTONIC, &end);   \
-    double elapsed =                        \
-        (end.tv_sec - start.tv_sec) +       \
-        (end.tv_nsec - start.tv_nsec) / 1e9 \
-
 #define TIME(label, f)                                                 \
     do {                                                               \
-        TIME_START();                                                  \
+        struct timespec __start, __end;                                \
+        clock_gettime(CLOCK_MONOTONIC, &__start);                      \
         __typeof__(f) res = (f);                                       \
-        TIME_END(label);                                               \
+        clock_gettime(CLOCK_MONOTONIC, &__end);                        \
+        double elapsed =                                               \
+            (__end.tv_sec - __start.tv_sec) +                          \
+            (__end.tv_nsec - __start.tv_nsec) / 1e9;                   \
         printf("%s: %d, took %.3fms\n", label, res, elapsed * 1000.0); \
-    } while (0)                                                        \
+    } while (0)
 
 #define TIME_STR(label, f)                                      \
     do {                                                        \
-        TIME_START();                                           \
+        struct timespec __start, __end;                         \
+        clock_gettime(CLOCK_MONOTONIC, &__start);               \
         char *res = (f);                                        \
-        TIME_END(label);                                        \
+        clock_gettime(CLOCK_MONOTONIC, &__end);                 \
+        double elapsed =                                        \
+            (__end.tv_sec - __start.tv_sec) +                   \
+            (__end.tv_nsec - __start.tv_nsec) / 1e9;            \
         printf("%s: %s, took %.3fms\n",                         \
                 label, res ? res : "(null)", elapsed * 1000.0); \
         free(res);                                              \
-    } while (0)                                                 \
+    } while (0)
 
 #define DBG(fmt, expr) printf(#expr" = "fmt"\n", (expr))
 
