@@ -41,6 +41,11 @@ $(HOTDAYS): %$(HOTSUFFIX): $(BIN)/%
 $(HOTSAMPLES): %$(SAMPLESUFFIX)$(HOTSUFFIX): $(BIN)/%
 	find "$*" $(COMMON) -type f | entr -c make --no-print-directory $*$(SAMPLESUFFIX)
 
+HOTBINS = $(addsuffix $(HOTSUFFIX)-build,$(DAYS))
+
+$(HOTBINS): %-hot-build:
+	find "$*" $(COMMON) -type f | entr -c make --no-print-directory bin/$*
+
 clean:
 	@$(RM) $(BIN)/*
 
