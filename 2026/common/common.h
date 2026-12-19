@@ -18,6 +18,18 @@
         printf("%s: %d, took %.3fms\n", label, res, elapsed * 1000.0); \
     } while (0)
 
+#define TIME_FMT(fmt, label, f)                                                 \
+    do {                                                               \
+        struct timespec __start, __end;                                \
+        clock_gettime(CLOCK_MONOTONIC, &__start);                      \
+        __typeof__(f) res = (f);                                       \
+        clock_gettime(CLOCK_MONOTONIC, &__end);                        \
+        double elapsed =                                               \
+            (__end.tv_sec - __start.tv_sec) +                          \
+            (__end.tv_nsec - __start.tv_nsec) / 1e9;                   \
+        printf("%s: "#fmt", took %.3fms\n", label, res, elapsed * 1000.0); \
+    } while (0)
+
 #define TIME_STR(label, f)                                      \
     do {                                                        \
         struct timespec __start, __end;                         \
