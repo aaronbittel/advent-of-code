@@ -26,7 +26,7 @@ run-all: $(BINS)
 $(BIN):
 	@mkdir -p $@
 
-$(BIN)/%: %/main.c $(COMMON_C) | $(BIN)
+$(BIN)/%: %/main.c $(COMMON_C) $(COMMON)/common.h | $(BIN)
 	$(CC) $(CFLAGS) $(COMMON_C) $< -o $@
 
 $(DAYS): %: $(BIN)/%
