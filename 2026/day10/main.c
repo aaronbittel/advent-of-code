@@ -11,26 +11,11 @@
 #define SHELTER  'S'
 #define CRYSTALS '#'
 
-static inline size_t MiB(size_t s);
-static inline size_t KiB(size_t s);
-
-typedef struct {
-    char* data;
-    size_t capacity;
-    size_t size;
-} Arena;
-
 typedef struct {
     char* data;
     size_t rows;
     size_t cols;
 } Grid;
-
-Arena arena_init(size_t capacity);
-void* arena_alloc(Arena *arena, size_t size);
-void* arena_alloc_filled(Arena *arena, int c, size_t size);
-void arena_reset(Arena *arena);
-void arena_destroy(Arena *arena);
 
 Grid parse_grid(Arena *arena, FILE *stream) {
     arena_reset(arena);
@@ -175,44 +160,4 @@ int main(int argc, char **argv) {
 
     fclose(stream);
     return 0;
-}
-
-static inline size_t MiB(size_t s) {
-    return 1024ULL * 1024ULL * s;
-}
-
-static inline size_t KiB(size_t s) {
-    return 1024ULL * s;
-}
-
-Arena arena_init(size_t capacity) {
-    char* data = malloc(capacity);
-    assert(data != NULL);
-    return (Arena){
-        .data = data,
-        .capacity = capacity,
-        .size = 0,
-    };
-}
-
-void* arena_alloc(Arena *arena, size_t size) {
-    assert(arena->capacity - arena->size >= size);
-    char *current = arena->data+arena->size;
-    arena->size += size;
-    return (void*)current;
-}
-
-void* arena_alloc_filled(Arena *arena, int c, size_t size) {
-    void *data = arena_alloc(arena, size);
-    memset(data, c, size);
-    return data;
-}
-
-void arena_reset(Arena *arena) {
-    arena->size = 0;
-}
-
-void arena_destroy(Arena *arena) {
-    free(arena->data);
-    *arena = (Arena){0};
 }

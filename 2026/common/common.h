@@ -58,4 +58,19 @@ static inline int imin(int a, int b) {
 bool read_entire_file(const char* filename, char **content, size_t* len);
 bool read_line(FILE* stream, char** line, size_t* len);
 
+typedef struct {
+    char* data;
+    size_t capacity;
+    size_t size;
+} Arena;
+
+Arena arena_init(size_t capacity);
+void* arena_alloc(Arena *arena, size_t size);
+void* arena_alloc_filled(Arena *arena, int c, size_t size);
+void arena_reset(Arena *arena);
+void arena_destroy(Arena *arena);
+
+static inline size_t MiB(size_t s) { return 1024ULL * 1024ULL * s; }
+static inline size_t KiB(size_t s) { return 1024ULL * s; }
+
 #endif // COMMON_H

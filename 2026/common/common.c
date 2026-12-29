@@ -1,6 +1,8 @@
 #include "common.h"
 
 #include <stdlib.h>
+#include <string.h>
+#include <assert.h>
 
 bool read_entire_file(const char* filename, char **content, size_t* len) {
     FILE* stream = fopen(filename, "r");
@@ -65,4 +67,36 @@ bool read_line(FILE* stream, char** line, size_t* len) {
     *len = nread - 1;
 
     return true;
+}
+
+Arena arena_init(size_t capacity) {
+    char* data = malloc(capacity);
+    assert(data != NULL);
+    return (Arena){
+        .data = data,
+        .capacity = capacity,
+        .size = 0,
+    };
+}
+
+void* arena_alloc(Arena *arena, size_t size) {
+    assert(arena->capacity - arena->size >= size);
+    char *current = arena->data+arena->size;
+    arena->size += size;
+    return (void*)current;
+}
+
+void* arena_alloc_filled(Arena *arena, int c, size_t size) {
+    void *data = arena_alloc(arena, size);
+    memset(data, c, size);
+    return data;
+}
+
+void arena_reset(Arena *arena) {
+    arena->size = 0;
+}
+
+void arena_destroy(Arena *arena) {
+    free(arena->data);
+    *arena = (Arena){0};
 }
