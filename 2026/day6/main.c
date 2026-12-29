@@ -1,6 +1,6 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include <stdlib.h>
-#include <stdint.h>
 #include <assert.h>
 
 #include "../common/common.h"

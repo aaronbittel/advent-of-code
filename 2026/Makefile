@@ -6,6 +6,8 @@ BIN = bin
 SAMPLESUFFIX = -sample
 HOTSUFFIX = -hot
 
+IWYU = include-what-you-use
+
 DAYS = $(wildcard day*)
 BINS = $(patsubst %,bin/%,$(DAYS))
 SAMPLES = $(addsuffix $(SAMPLESUFFIX),$(DAYS))
@@ -45,6 +47,11 @@ HOTBINS = $(addsuffix $(HOTSUFFIX)-build,$(DAYS))
 
 $(HOTBINS): %-hot-build:
 	find "$*" $(COMMON) -type f | entr -c make --no-print-directory bin/$*
+
+iwyu:
+	@for f in $(wildcard day*/main.c); do \
+		$(IWYU) $(IWYUFLAGS) $(CFLAGS) -I$(COMMON) $$f || exit; \
+	done
 
 clean:
 	@$(RM) $(BIN)/*

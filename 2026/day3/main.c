@@ -1,6 +1,8 @@
-#include "../common/common.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+
+#include "../common/common.h"
 
 typedef struct {
     int row;
@@ -135,7 +137,7 @@ int main(int argc, char** argv) {
     size_t len = 0;
     int grid_size = 0;
 
-    for (int row = 0; read_line(stream, &line, &len); row++) {
+    while (read_line(stream, &line, &len)) {
         grid_size = len;
         for (size_t col = 0; col < len; col++) {
             if (line[col] == '#') tree_count++;
