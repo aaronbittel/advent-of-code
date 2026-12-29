@@ -27,7 +27,7 @@
         double elapsed =                                               \
             (__end.tv_sec - __start.tv_sec) +                          \
             (__end.tv_nsec - __start.tv_nsec) / 1e9;                   \
-        printf("%s: "#fmt", took %.3fms\n", label, res, elapsed * 1000.0); \
+        printf("%s: "fmt", took %.3fms\n", label, res, elapsed * 1000.0); \
     } while (0)
 
 #define TIME_STR(label, f)                                      \
@@ -45,6 +45,7 @@
     } while (0)
 
 #define DBG(fmt, expr) printf(#expr" = "fmt"\n", (expr))
+#define ARRAY_LEN(arr) (sizeof(arr) / sizeof((arr)[0]))
 
 static inline int imax(int a, int b) {
     return a > b ? a : b;
