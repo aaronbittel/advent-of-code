@@ -93,6 +93,13 @@ void* arena_alloc_filled(Arena *arena, int c, size_t size) {
     return data;
 }
 
+char *arena_strdup(Arena *arena, char *line) {
+    size_t len = strlen(line) + 1;
+    char *copy = arena_alloc(arena, len);
+    memcpy(copy, line, len);
+    return copy;
+}
+
 void arena_reset(Arena *arena) {
     arena->size = 0;
 }

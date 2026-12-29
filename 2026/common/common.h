@@ -45,6 +45,7 @@
 
 #define DBG(fmt, expr) printf(#expr" = "fmt"\n", (expr))
 #define ARRAY_LEN(arr) (sizeof(arr) / sizeof((arr)[0]))
+#define UNUSED(v) (void)(v)
 
 static inline int imax(int a, int b) {
     return a > b ? a : b;
@@ -66,6 +67,7 @@ typedef struct {
 Arena arena_init(size_t capacity);
 void* arena_alloc(Arena *arena, size_t size);
 void* arena_alloc_filled(Arena *arena, int c, size_t size);
+char *arena_strdup(Arena *arena, char *line);
 void arena_reset(Arena *arena);
 void arena_destroy(Arena *arena);
 
