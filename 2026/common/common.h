@@ -1,9 +1,20 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+#include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <time.h>
+
+typedef int64_t int64;
+typedef int32_t int32;
+typedef int16_t int16;
+typedef int8_t  int8;
+
+typedef uint64_t uint64;
+typedef uint32_t uint32;
+typedef uint16_t uint16;
+typedef uint8_t  uint8;
 
 #define TIME(label, f)                                                 \
     do {                                                               \
@@ -46,6 +57,11 @@
 #define DBG(fmt, expr) printf(#expr" = "fmt"\n", (expr))
 #define ARRAY_LEN(arr) (sizeof(arr) / sizeof((arr)[0]))
 #define UNUSED(v) (void)(v)
+#define UNREACHABLE()                                                \
+    do {                                                             \
+        fprintf(stderr, "%s:%d: UNREACHABLE\n", __FILE__, __LINE__); \
+        abort();                                                     \
+    } while(0)
 
 static inline int imax(int a, int b) {
     return a > b ? a : b;
